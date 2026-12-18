@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khaerul Ahmad Ejasaputra — HoloID Edition</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portofolio interaktif edisi Hologram & Lanyard ID Card milik Khaerul Ahmad Ejasaputra. Siswa SMP, web developer, fotografer, dan kreator RakAman.id.">
+    <meta name="keywords" content="Khaerul Ahmad Ejasaputra, ahmd project, RakAman.id, Naskahpublik, hologram portfolio, lanyard ID card">
+    <meta name="author" content="Khaerul Ahmad Ejasaputra">
+    <meta name="theme-color" content="#38bdf8">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="hologram.css">
+    <script src="hologram.js" defer></script>
+</head>
+<body>
+
+    <!-- Holographic Prism Canvas & Luminous Sky Backdrop -->
+    <div class="holo-backdrop" aria-hidden="true">
+        <canvas id="holoPrismCanvas" class="holo-canvas"></canvas>
+        <div class="holo-grid"></div>
+        <div class="holo-scanline-layer"></div>
+        <div class="holo-aurora aurora-1"></div>
+        <div class="holo-aurora aurora-2"></div>
+        <div class="holo-aurora aurora-3"></div>
+    </div>
+
+    <!-- Screen Reader Live Region for Draggable ID Card -->
+    <div id="dragLiveRegion" class="visually-hidden" aria-live="polite"></div>
+
+    <!-- Scroll Progress Prism Bar -->
+    <div class="scroll-telemetry" aria-hidden="true">
+        <div class="scroll-progress-track">
+            <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+        </div>
+    </div>
+
+    <!-- Native Top-Layer Lightbox Dialog -->
+    <dialog id="mediaDialog" class="media-dialog" closedby="any" aria-labelledby="mediaDialogTitle">
+        <div class="media-dialog-frame">
+            <div class="media-dialog-bar">
+                <div class="media-dialog-meta">
+                    <span class="dialog-status-dot" aria-hidden="true"></span>
+                    <h1 id="mediaDialogTitle" class="media-dialog-title">Pratinjau</h1>
+                </div>
+                <form method="dialog">
+                    <button type="submit" class="media-dialog-close" id="mediaDialogClose" aria-label="Tutup pratinjau" autofocus>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <div class="media-dialog-body">
+                <img src="" alt="" id="mediaDialogImg">
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Floating Glass Prism Navbar -->
+    <nav id="navbar" class="show" aria-label="Navigasi utama">
+        <div class="nav-container">
+            <a href="#hero" class="nav-brand">
+                <span class="brand-prism" aria-hidden="true">◆</span>
+                <span>eeyjaa<span class="brand-holo">·HOLO</span></span>
+            </a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka atau tutup menu navigasi" aria-expanded="false" aria-controls="navLinks">
+                <span class="hamburger-lines" aria-hidden="true"></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">ID Pass</a></li>
+                <li><a href="#about">Profil</a></li>
+                <li><a href="#journey">Rute</a></li>
+                <li><a href="#project">Hologram App</a></li>
+                <li><a href="#certs">Sertifikat</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#company">Studio</a></li>
+                <li><a href="index.html" class="nav-alt-link" title="Lihat konsep Skyward sebelumnya">Konsep 1 ↗</a></li>
+                <li><a href="#contact" class="nav-cta">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════════
+         HERO: HOLOGRAPHIC PRISM + DRAGGABLE LANYARD ID CARD
+    ══════════════════════════════════════════ -->
+    <header id="hero" class="hero-holo-section">
+        <div class="container hero-holo-grid">
+
+            <!-- Left Column: Holographic Identity Copy -->
+            <div class="hero-copy-col">
+                <div class="holo-pill-kicker">
+                    <span class="holo-dot" aria-hidden="true"></span>
+                    <span>HOLOGRAM EDITION // PORTOFOLIO+ 4.0</span>
+                </div>
+
+                <h1 class="hero-holo-title">
+                    Khaerul Ahmad
+                    <span class="holo-gradient-name">Ejasaputra</span>
+                </h1>
+
+                <p class="hero-role-line">
+                    <span>Identitas Digital:</span>
+                    <span class="role-holo-chip" id="roleRotator" aria-live="polite">Web &amp; App Developer</span>
+                </p>
+
+                <p class="hero-holo-lead">
+                    Siswa SMP dengan cita-cita menjadi <strong>pilot</strong> — memadukan <strong>pemrograman</strong>, <strong>fotografi visual</strong>, dan <strong>kolaborasi AI</strong> ke dalam karya digital nyata yang bercahaya biru muda dan berkarakter.
+                </p>
+
+                <div class="hero-holo-actions">
+                    <a href="#project" class="holo-btn primary">
+                        <span>Buka Proyektor RakAman.id</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <button type="button" class="holo-btn secondary" id="pullCardDemoBtn">
+                        <span>🪪 Goyangkan ID Card</span>
+                    </button>
+                </div>
+
+                <!-- Holographic Telemetry Strip -->
+                <div class="hero-holo-stats">
+                    <div class="holo-stat-tile holo-foil-surface">
+                        <span class="stat-kicker">REAL APP</span>
+                        <strong>RakAman.id</strong>
+                    </div>
+                    <div class="holo-stat-tile holo-foil-surface">
+                        <span class="stat-kicker">CERTIFIED</span>
+                        <strong>Google &amp; Microsoft</strong>
+                    </div>
+                    <div class="holo-stat-tile holo-foil-surface">
+                        <span class="stat-kicker">STUDIO &amp; MEDIA</span>
+                        <strong>ahmd · Naskahpublik</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Physics-Spring Draggable Lanyard ID Card Stage -->
+            <div class="lanyard-stage" id="lanyardStage">
+                <!-- Top Anchor Bracket -->
+                <div class="lanyard-anchor-clip" aria-hidden="true">
+                    <div class="anchor-plate">
+                        <span class="anchor-led"></span>
+                        <span>E-PASS // SKYWARD</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Elastic SVG Lanyard Strap -->
+                <svg class="lanyard-svg" id="lanyardSvg" viewBox="0 0 460 560" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0ea5e9"/>
+                            <stop offset="50%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#2dd4bf"/>
+                        </linearGradient>
+                    </defs>
+                    <path id="lanyardStrapShadow" d="M 230 16 Q 230 85 230 135" fill="none" stroke="rgba(14,116,178,0.18)" stroke-width="20" stroke-linecap="round"/>
+                    <path id="lanyardStrap" d="M 230 12 Q 230 85 230 135" fill="none" stroke="url(#strapGrad)" stroke-width="15" stroke-linecap="round"/>
+                    <path id="lanyardStrapStitch" d="M 230 12 Q 230 85 230 135" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Draggable & Flippable 3D Holographic ID Card -->
+                <div class="id-card-rig" id="idCardRig">
+                    <!-- Metal Carabiner / Clasp -->
+                    <div class="card-clasp" aria-hidden="true">
+                        <div class="clasp-ring"></div>
+                        <div class="clasp-jaw"></div>
+                    </div>
+
+                    <div class="id-card-3d" id="idCard3d">
+                        <!-- FRONT FACE -->
+                        <div class="id-card-face id-card-front holo-foil-surface">
+                            <div class="holo-foil-overlay" aria-hidden="true"></div>
+                            <div class="holo-glare-overlay" aria-hidden="true"></div>
+
+                            <div class="id-slot-cutout" aria-hidden="true"></div>
+
+                            <div class="id-front-top">
+                                <div class="id-issuer-block">
+                                    <span class="id-org">AHMD PROJECT // KAE</span>
+                                    <span class="id-serial">NO. KAE-08-2026</span>
+                                </div>
+                                <div class="id-holo-seal" aria-hidden="true">
+                                    <span>✦</span>
+                                    <small>HOLO</small>
+                                </div>
+                            </div>
+
+                            <div class="id-portrait-box">
+                                <div class="portrait-prism-ring" aria-hidden="true"></div>
+                                <img src="eeyjaa.png" alt="Foto ID Card Khaerul Ahmad Ejasaputra" class="id-portrait-img" draggable="false">
+                                <span class="id-verified-chip">✓ CREATOR PASS</span>
+                            </div>
+
+                            <div class="id-identity-block">
+                                <h2 class="id-holder-name">Khaerul Ahmad Ejasaputra</h2>
+                                <p class="id-holder-role">Web Developer · Fotografer · Pilot Dreamer</p>
+                            </div>
+
+                            <div class="id-badge-strip">
+                                <span>🚀 RakAman.id</span>
+                                <span>🏅 Google &amp; MS</span>
+                                <span>📰 Naskahpublik</span>
+                            </div>
+
+                            <!-- Dedicated Accessible Drag Handle + Flip Button -->
+                            <div class="id-card-controls">
+                                <button type="button" class="id-drag-handle" id="idDragHandle" aria-label="Pegangan ID card. Tarik dengan kursor atau gunakan tombol panah untuk menggerakkan kartu, tekan R untuk reset.">
+                                    <span class="grip-dots" aria-hidden="true">⋮⋮</span>
+                                    <span>Tarik Kartu</span>
+                                </button>
+                                <button type="button" class="id-flip-btn" id="idFlipFrontBtn" aria-label="Balik ID Card ke sisi belakang">
+                                    ↻ Balik ID
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- BACK FACE -->
+                        <div class="id-card-face id-card-back holo-foil-surface">
+                            <div class="holo-foil-overlay" aria-hidden="true"></div>
+                            <div class="holo-glare-overlay" aria-hidden="true"></div>
+
+                            <div class="id-slot-cutout" aria-hidden="true"></div>
+
+                            <div class="id-back-magstripe" aria-hidden="true">
+                                <span>SKYWARD DIGITAL CLEARANCE · LEVEL 08</span>
+                            </div>
+
+                            <div class="id-back-body">
+                                <div class="id-back-header">
+                                    <span class="back-label">DATA KREDENSIAL RESMI</span>
+                                    <span class="back-status">ACTIVE 2026</span>
+                                </div>
+
+                                <dl class="id-back-specs">
+                                    <div>
+                                        <dt>Proyek Utama</dt>
+                                        <dd>RakAman.id (Live App + Karya Ilmiah)</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Sertifikasi Global</dt>
+                                        <dd>Google AI · Microsoft Computers</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Studio &amp; Media</dt>
+                                        <dd>ahmd project · Naskahpublik</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Kontak Resmi</dt>
+                                        <dd>ahmadproject49@gmail.com</dd>
+                                    </div>
+                                </dl>
+
+                                <!-- Animated Hologram Matrix Emblem -->
+                                <div class="id-back-matrix">
+                                    <div class="holo-qr-svg" aria-hidden="true">
+                                        <svg viewBox="0 0 64 64" fill="none">
+                                            <rect x="4" y="4" width="20" height="20" rx="4" stroke="#0284c7" stroke-width="3"/>
+                                            <rect x="10" y="10" width="8" height="8" rx="2" fill="#0ea5e9"/>
+                                            <rect x="40" y="4" width="20" height="20" rx="4" stroke="#0284c7" stroke-width="3"/>
+                                            <rect x="46" y="10" width="8" height="8" rx="2" fill="#2dd4bf"/>
+                                            <rect x="4" y="40" width="20" height="20" rx="4" stroke="#0284c7" stroke-width="3"/>
+                                            <rect x="10" y="46" width="8" height="8" rx="2" fill="#38bdf8"/>
+                                            <path d="M32 10v16M32 34v20M44 34h14M28 32h10" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
+                                            <circle cx="48" cy="48" r="6" fill="#0ea5e9" opacity="0.75"/>
+                                        </svg>
+                                    </div>
+                                    <div class="matrix-meta">
+                                        <strong>"Langkah terpenting adalah langkah berikutnya."</strong>
+                                        <span>— Brandon Sanderson</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="id-card-controls">
+                                <button type="button" class="id-reset-btn" id="idResetPosBtn" aria-label="Kembalikan posisi ID Card ke tengah">
+                                    ⌖ Posisi Awal
+                                </button>
+                                <button type="button" class="id-flip-btn" id="idFlipBackBtn" aria-label="Balik ID Card ke sisi depan">
+                                    ↻ Sisi Depan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Hint Bar -->
+                <div class="lanyard-hint-bar">
+                    <span>✨ Tarik &amp; lepaskan ID card untuk efek pegas · Klik <strong>Balik ID</strong></span>
+                    <button type="button" class="hint-help-btn" id="dragHelpBtn" aria-expanded="false" aria-controls="dragHelpTip">?</button>
+                </div>
+                <div class="drag-help-popover" id="dragHelpTip" hidden>
+                    Gunakan mouse/sentuh pada tombol <strong>Tarik Kartu</strong> untuk menarik &amp; mengayunkan ID Card. Dengan keyboard, fokuskan <strong>Tarik Kartu</strong> lalu tekan tombol panah (← ↑ ↓ →) atau <strong>R</strong> untuk mereset posisi.
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Holographic Prism Ticker with Pause Button -->
+    <div class="marquee-band" aria-label="Pita sorotan identitas hologram">
+        <div class="marquee-viewport">
+            <div class="marquee-track" id="marqueeTrack">
+                <span>HOLOGRAM EDITION</span><span class="m-sep">◆</span>
+                <span>INTERACTIVE LANYARD PASS</span><span class="m-sep">◆</span>
+                <span>RAKAMAN.ID</span><span class="m-sep">◆</span>
+                <span>AHMD PROJECT &amp; DEVELOPMENT</span><span class="m-sep">◆</span>
+                <span>NASKAHPUBLIK</span><span class="m-sep">◆</span>
+                <span>GOOGLE &amp; MICROSOFT CERTIFIED</span><span class="m-sep">◆</span>
+                <span>HOLOGRAM EDITION</span><span class="m-sep">◆</span>
+                <span>INTERACTIVE LANYARD PASS</span><span class="m-sep">◆</span>
+                <span>RAKAMAN.ID</span><span class="m-sep">◆</span>
+                <span>AHMD PROJECT &amp; DEVELOPMENT</span><span class="m-sep">◆</span>
+                <span>NASKAHPUBLIK</span><span class="m-sep">◆</span>
+                <span>GOOGLE &amp; MICROSOFT CERTIFIED</span><span class="m-sep">◆</span>
+            </div>
+        </div>
+        <button type="button" class="marquee-toggle" id="marqueeToggle" aria-label="Jeda pita teks berjalan">
+            <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+            </svg>
+            <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span id="marqueeToggleLabel">Jeda</span>
+        </button>
+    </div>
+
+    <main>
+
+        <!-- ══════════════════════════════════════════
+             01. PROFIL & CRAFT HOLOGRAM CONSOLE
+        ══════════════════════════════════════════ -->
+        <section id="about" class="bento-identity-section">
+            <div class="container">
+                <div class="bento-identity-grid">
+                    <div class="editorial-bio-col">
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-num">01</span>
+                            <span>PROFIL &amp; KARAKTER</span>
+                        </div>
+                        <h2 class="editorial-heading">
+                            Dari Kokpit Impian menuju <span class="holo-text-accent">Dimensi Kode.</span>
+                        </h2>
+
+                        <p class="editorial-paragraph">
+                            Halo! Perkenalkan, saya <strong>Khaerul Ahmad Ejasaputra</strong> — seorang siswa sekolah menengah pertama
+                            dengan impian besar menjadi <strong>pilot</strong>. Namun sejak duduk di bangku SMP, saya mulai jatuh cinta
+                            pada dunia pemrograman, <em>software engineering</em>, dan teknologi.
+                        </p>
+                        <p class="editorial-paragraph">
+                            Dengan modal nekat <em>"coba-coba aja"</em> di awal kelas 7, saya memulai perjalanan coding saya.
+                            Kini saya telah menciptakan aplikasi sungguhan yang dapat diunduh, berkolaborasi bersama AI,
+                            menyelesaikan kursus internasional, dan menulis karya ilmiah — semuanya sebelum lulus SMP.
+                            Ini bukan akhir, ini baru permulaan.
+                        </p>
+
+                        <blockquote class="editorial-quote-ribbon holo-foil-surface">
+                            <span class="quote-mark" aria-hidden="true">“</span>
+                            <div>
+                                <p>Langkah terpenting adalah langkah berikutnya.</p>
+                                <cite>— Brandon Sanderson</cite>
+                            </div>
+                        </blockquote>
+                    </div>
+
+                    <div id="hobbies" class="craft-panel-shell holo-foil-surface">
+                        <div class="craft-shell-top">
+                            <span class="craft-shell-label">HOLOGRAM CRAFT CONSOLE</span>
+                            <span class="craft-shell-status">3 FOKUS UTAMA</span>
+                        </div>
+
+                        <div class="craft-tablist" role="tablist" aria-label="Eksplorasi hobi dan minat">
+                            <button type="button" role="tab" id="tab-photo" class="craft-tab" aria-selected="true" tabindex="0" data-tab-target="panel-photo">
+                                <span>📸</span>
+                                <span>Fotografi</span>
+                            </button>
+                            <button type="button" role="tab" id="tab-code" class="craft-tab" aria-selected="false" tabindex="-1" data-tab-target="panel-code">
+                                <span>💻</span>
+                                <span>Pemrograman</span>
+                            </button>
+                            <button type="button" role="tab" id="tab-pilot" class="craft-tab" aria-selected="false" tabindex="-1" data-tab-target="panel-pilot">
+                                <span>✈️</span>
+                                <span>Visi Pilot</span>
+                            </button>
+                        </div>
+
+                        <div class="craft-panels-stack">
+                            <div id="panel-photo" role="tabpanel" aria-labelledby="tab-photo" tabindex="0">
+                                <div class="craft-panel-inner">
+                                    <div class="craft-visual-badge">
+                                        <span class="craft-emoji">📸</span>
+                                        <span class="craft-code-tag">LENS // VISUAL STORY</span>
+                                    </div>
+                                    <h3>Fotografi</h3>
+                                    <p>Menangkap momen indah dan menceritakan kisah menarik melalui citra visual dan visi artistik. Fotografi mengajarkan saya untuk melihat dunia dengan sudut pandang yang berbeda.</p>
+                                    <div class="craft-tags">
+                                        <span>Komposisi</span>
+                                        <span>Storytelling</span>
+                                        <span>Sudut Pandang</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden="until-found">
+                                <div class="craft-panel-inner">
+                                    <div class="craft-visual-badge">
+                                        <span class="craft-emoji">💻</span>
+                                        <span class="craft-code-tag">DEV // FULL-STACK SPIRIT</span>
+                                    </div>
+                                    <h3>Pemrograman</h3>
+                                    <p>Membangun solusi digital inovatif dan mengeksplorasi teknologi terkini. Bermula dari "coba-coba aja" di kelas 7, kini telah melahirkan aplikasi nyata yang dapat diunduh.</p>
+                                    <div class="craft-tags">
+                                        <span>Web App</span>
+                                        <span>Kolaborasi AI</span>
+                                        <span>RakAman.id</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="panel-pilot" role="tabpanel" aria-labelledby="tab-pilot" hidden="until-found">
+                                <div class="craft-panel-inner">
+                                    <div class="craft-visual-badge">
+                                        <span class="craft-emoji">✈️</span>
+                                        <span class="craft-code-tag">ALT // SKY HORIZON</span>
+                                    </div>
+                                    <h3>Impian Menjadi Pilot</h3>
+                                    <p>Cita-cita terbang mengarungi langit menginspirasi ketelitian, disiplin navigasi, dan keberanian bermimpi besar dalam setiap baris kode yang saya tulis hari ini.</p>
+                                    <div class="craft-tags">
+                                        <span>Navigasi</span>
+                                        <span>Disiplin</span>
+                                        <span>Mimpi Besar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             02. HOLOGRAPHIC FLIGHT TRAJECTORY: PERJALANAN SAYA
+        ══════════════════════════════════════════ -->
+        <section id="journey" class="flight-route-section">
+            <div class="container">
+                <div class="section-head-split">
+                    <div>
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-num">02</span>
+                            <span>RUTE PENERBANGAN KARYA</span>
+                        </div>
+                        <h2>Perjalanan Saya</h2>
+                    </div>
+                    <p class="section-split-note">Pilih titik rute penerbangan di bawah untuk menelusuri setiap tonggak langkah dari kelas 7 hingga sertifikasi internasional.</p>
+                </div>
+
+                <div class="flight-console holo-foil-surface">
+                    <div class="flight-route-bar">
+                        <svg class="route-curve-svg" viewBox="0 0 1000 76" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="route-base-line" d="M 45 48 Q 260 12 500 44 T 955 34" fill="none" stroke="rgba(56,189,248,0.34)" stroke-width="3" stroke-dasharray="8 8"/>
+                            <path id="routeActiveLine" class="route-active-line" d="M 45 48 Q 260 12 500 44 T 955 34" fill="none" stroke="url(#routeHoloGrad)" stroke-width="3.5" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="routeHoloGrad" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="50%" stop-color="#0ea5e9"/>
+                                    <stop offset="100%" stop-color="#2dd4bf"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <div class="waypoint-strip" role="tablist" aria-label="Titik rute perjalanan">
+                            <button type="button" role="tab" class="waypoint-btn" aria-selected="true" data-step="0">
+                                <span class="wp-code">01</span>
+                                <span class="wp-short">Kelas 7</span>
+                            </button>
+                            <button type="button" role="tab" class="waypoint-btn" aria-selected="false" data-step="1">
+                                <span class="wp-code">02</span>
+                                <span class="wp-short">Web Pertama</span>
+                            </button>
+                            <button type="button" role="tab" class="waypoint-btn" aria-selected="false" data-step="2">
+                                <span class="wp-code">03</span>
+                                <span class="wp-short">Kolaborasi AI</span>
+                            </button>
+                            <button type="button" role="tab" class="waypoint-btn" aria-selected="false" data-step="3">
+                                <span class="wp-code">04</span>
+                                <span class="wp-short">RakAman.id</span>
+                            </button>
+                            <button type="button" role="tab" class="waypoint-btn" aria-selected="false" data-step="4">
+                                <span class="wp-code">05</span>
+                                <span class="wp-short">Karya Ilmiah</span>
+                            </button>
+                            <button type="button" role="tab" class="waypoint-btn" aria-selected="false" data-step="5">
+                                <span class="wp-code">06</span>
+                                <span class="wp-short">Coursera</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flight-stage-grid">
+                        <div class="flight-active-stage" id="flightActiveStage" aria-live="polite">
+                            <div class="stage-top-meta">
+                                <span class="stage-num" id="stageNum">01</span>
+                                <span class="stage-phase" id="stagePhase">Awal Kelas 7 SMP</span>
+                            </div>
+                            <h3 id="stageTitle">✈️ Impian &amp; Langkah Pertama</h3>
+                            <p id="stageDesc">Dengan mimpi menjadi pilot, saya justru mulai tertarik pada dunia pemrograman dan teknologi. Bermodalkan semangat "coba-coba aja", saya memulai perjalanan coding pertama saya.</p>
+
+                            <div class="stage-controls">
+                                <button type="button" class="stage-nav-btn" id="prevWaypointBtn">← Sebelumnya</button>
+                                <span class="stage-counter" id="stageCounter">1 / 6</span>
+                                <button type="button" class="stage-nav-btn primary" id="nextWaypointBtn">Berikutnya →</button>
+                            </div>
+                        </div>
+
+                        <div class="flight-log-list" aria-label="Daftar lengkap perjalanan">
+                            <button type="button" class="flight-log-item is-active" data-step="0">
+                                <span class="log-idx">01</span>
+                                <div>
+                                    <strong>✈️ Impian &amp; Langkah Pertama</strong>
+                                    <span>Awal Kelas 7 SMP</span>
+                                </div>
+                            </button>
+                            <button type="button" class="flight-log-item" data-step="1">
+                                <span class="log-idx">02</span>
+                                <div>
+                                    <strong>💻 Website Pertama Berhasil Dibuat</strong>
+                                    <span>Kelas 8 SMP</span>
+                                </div>
+                            </button>
+                            <button type="button" class="flight-log-item" data-step="2">
+                                <span class="log-idx">03</span>
+                                <div>
+                                    <strong>🤖 Berkolaborasi dengan Kecerdasan Buatan</strong>
+                                    <span>Kelas 8 SMP — Kolaborasi AI</span>
+                                </div>
+                            </button>
+                            <button type="button" class="flight-log-item" data-step="3">
+                                <span class="log-idx">04</span>
+                                <div>
+                                    <strong>🚀 Lahirnya RakAman.id</strong>
+                                    <span>Kelas 8 SMP — Pencapaian Besar</span>
+                                </div>
+                            </button>
+                            <button type="button" class="flight-log-item" data-step="4">
+                                <span class="log-idx">05</span>
+                                <div>
+                                    <strong>📄 Karya Tulis Ilmiah Pertama</strong>
+                                    <span>Kelas 8 SMP — Akademik</span>
+                                </div>
+                            </button>
+                            <button type="button" class="flight-log-item" data-step="5">
+                                <span class="log-idx">06</span>
+                                <div>
+                                    <strong>🏅 Lulus Kursus Google &amp; Microsoft</strong>
+                                    <span>Kelas 8 SMP — Sertifikasi</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             03. VOLUMETRIC HOLOGRAM PROJECTOR: RAKAMAN.ID
+        ══════════════════════════════════════════ -->
+        <section id="project" class="project-stage-section">
+            <div class="container">
+                <div class="project-split-grid">
+
+                    <div class="project-story-col">
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-num">03</span>
+                            <span>PROYEKTOR HOLOGRAM · UNGGULAN</span>
+                        </div>
+
+                        <div class="project-title-row">
+                            <h2 class="project-hero-title">RakAman.id</h2>
+                            <div class="project-badge">
+                                <span class="dot"></span>
+                                Live · Dapat Diunduh
+                            </div>
+                        </div>
+
+                        <div class="project-tagline">Asisten Digital Anti Food Waste · Real App · Hasil Kolaborasi AI</div>
+
+                        <p>
+                            RakAman.id adalah aplikasi pertama saya yang sungguhan — bukan sekadar website, melainkan aplikasi nyata yang
+                            dapat diunduh. Aplikasi ini membantu pengguna menghitung dan mendapatkan notifikasi kapan suatu produk atau
+                            barang akan kedaluwarsa, sehingga dapat mengurangi <em>food waste</em> dan kerugian finansial dalam kehidupan sehari-hari.
+                        </p>
+                        <p>
+                            Aplikasi ini lahir dari kolaborasi saya bersama AI — sebuah bukti bahwa dengan kreativitas dan ketekunan,
+                            seorang siswa SMP pun bisa menciptakan solusi teknologi yang berdampak nyata bagi masyarakat.
+                        </p>
+
+                        <div class="project-links">
+                            <a href="https://rak-aman-id-web-promosi.vercel.app" target="_blank" rel="noopener noreferrer" class="holo-btn primary">
+                                🚀 Kunjungi RakAman.id
+                            </a>
+                            <a href="https://instagram.com/rakaman.id" target="_blank" rel="noopener noreferrer" class="holo-btn secondary">
+                                📷 Instagram @rakaman.id
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-console-col">
+                        <!-- Volumetric 3D Hologram Emitter Stage -->
+                        <div class="holo-projector-deck holo-foil-surface">
+                            <div class="projector-header">
+                                <span class="widget-title">HOLO-EMITTER // RAKAMAN.ID</span>
+                                <span class="widget-live-pill">PROJECTION ACTIVE</span>
+                            </div>
+
+                            <div class="holo-chamber">
+                                <div class="holo-beam-cone" aria-hidden="true"></div>
+                                <div class="holo-cube-scene" aria-hidden="true">
+                                    <div class="holo-cube">
+                                        <span class="face front">RAKAMAN</span>
+                                        <span class="face back">SMART AI</span>
+                                        <span class="face right">ZERO WASTE</span>
+                                        <span class="face left">NOTIF</span>
+                                        <span class="face top">APP</span>
+                                        <span class="face bottom">LIVE</span>
+                                    </div>
+                                </div>
+                                <div class="holo-emitter-ring" aria-hidden="true">
+                                    <div class="emitter-inner-ring"></div>
+                                </div>
+                            </div>
+
+                            <div class="pantry-list" aria-label="Simulasi pemindaian produk RakAman.id">
+                                <div class="pantry-row">
+                                    <div class="pantry-meta">
+                                        <span>🥛 Susu Segar</span>
+                                        <span class="status-warn">2 Hari Lagi</span>
+                                    </div>
+                                    <div class="pantry-bar"><span style="width: 82%"></span></div>
+                                </div>
+                                <div class="pantry-row">
+                                    <div class="pantry-meta">
+                                        <span>🍞 Roti Gandum</span>
+                                        <span class="status-ok">Aman · 6 Hari</span>
+                                    </div>
+                                    <div class="pantry-bar ok"><span style="width: 45%"></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Academic Paper Dossier -->
+                        <button type="button" class="research-block holo-foil-surface" onclick="openPDF('KARYA TULIS ILMIAH RakAman.id - Google Dokumen.pdf')" title="Klik untuk membuka karya tulis ilmiah">
+                            <div class="research-icon">📄</div>
+                            <div>
+                                <strong>Karya Tulis Ilmiah · Buka PDF ↗</strong>
+                                <p>"Efektivitas Penggunaan Aplikasi RakAman.id Sebagai Asisten Digital Untuk Mengurangi Food Waste Kerugian Finansial"</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             04. FOIL-STAMPED CERTIFICATES
+        ══════════════════════════════════════════ -->
+        <section id="certs" class="certs-showcase-section">
+            <div class="container">
+                <div class="certs-offset-grid">
+                    <div class="certs-intro-col">
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-num">04</span>
+                            <span>REKOGNISI GLOBAL</span>
+                        </div>
+                        <h2>Sertifikasi &amp; Kursus</h2>
+                        <p class="certs-lead">
+                            Mendaftar melalui program <strong>Financial Aid Coursera</strong> dan alhamdulillah diterima.
+                            Berhasil menyelesaikan dua kursus internasional dari institusi terkemuka dunia sebelum lulus SMP.
+                        </p>
+                        <div class="certs-summary-pill">
+                            <span>✓ 100% Verified Coursera</span>
+                            <span>•</span>
+                            <span>Klik kartu untuk memperbesar</span>
+                        </div>
+                    </div>
+
+                    <div class="certs-cards-col">
+                        <button type="button" class="cert-card holo-foil-surface" data-modal-src="Coursera-Sertif Google.png" data-modal-title="Google · Introduction to Artificial Intelligence" id="cert-google">
+                            <div class="cert-img-wrap">
+                                <img src="Coursera-Sertif Google.png" alt="Sertifikat Google — Introduction to AI" loading="lazy">
+                                <div class="cert-zoom-hint"><span>🔍 Perbesar</span></div>
+                            </div>
+                            <div class="cert-body">
+                                <div class="cert-issuer">Google · Coursera</div>
+                                <div class="cert-name">Introduction to Artificial Intelligence</div>
+                                <div class="cert-badge">✓ Verified Certificate</div>
+                                <div class="cert-year">Kelas 8 SMP · Financial Aid Approved</div>
+                            </div>
+                        </button>
+
+                        <button type="button" class="cert-card cert-card-staggered holo-foil-surface" data-modal-src="Coursera-Sertif Microsoft.png" data-modal-title="Microsoft · Introduction to Computers" id="cert-microsoft">
+                            <div class="cert-img-wrap">
+                                <img src="Coursera-Sertif Microsoft.png" alt="Sertifikat Microsoft — Introduction to Computers" loading="lazy">
+                                <div class="cert-zoom-hint"><span>🔍 Perbesar</span></div>
+                            </div>
+                            <div class="cert-body">
+                                <div class="cert-issuer">Microsoft · Coursera</div>
+                                <div class="cert-name">Introduction to Computers</div>
+                                <div class="cert-badge">✓ Verified Certificate</div>
+                                <div class="cert-year">Kelas 8 SMP · Financial Aid Approved</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             05. HOLOGRAPHIC LIGHT-TABLE GALLERY
+        ══════════════════════════════════════════ -->
+        <section id="gallery" class="light-table-section">
+            <div class="container">
+                <div class="section-head-split">
+                    <div>
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-num">05</span>
+                            <span>DI BALIK LAYAR</span>
+                        </div>
+                        <h2>Galeri Coding Saya</h2>
+                    </div>
+                    <p class="section-split-note">Dokumentasi momen merancang dan mengembangkan proyek. Pilih bingkai di kanan untuk mengganti sorotan, atau klik foto utama untuk memperbesar.</p>
+                </div>
+
+                <div class="light-table-grid">
+                    <div class="gallery-stage-card holo-foil-surface">
+                        <button type="button" class="gallery-stage-trigger" id="galleryStageTrigger" data-modal-src="desain tanpa judul.jpg" data-modal-title="Galeri Coding · Project Design" aria-label="Perbesar foto galeri aktif">
+                            <img src="desain tanpa judul.jpg" alt="Project Design Session" id="galleryStageImg">
+                            <div class="stage-caption-bar">
+                                <div>
+                                    <span class="stage-caption-kicker">DOKUMENTASI SESI</span>
+                                    <strong id="galleryStageTitle">Project Design</strong>
+                                </div>
+                                <span class="stage-zoom-pill">🔍 Layar Penuh</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="gallery-contact-sheet">
+                        <div class="contact-sheet-grid" role="tablist" aria-label="Pilih foto galeri coding">
+                            <button type="button" role="tab" aria-selected="true" class="thumb-tile is-selected" data-gallery-src="desain tanpa judul.jpg" data-gallery-title="Project Design" data-gallery-alt="Project Design Session">
+                                <img src="desain tanpa judul.jpg" alt="Project Design Session" loading="lazy">
+                                <span class="thumb-num">01</span>
+                                <span class="thumb-label">Project Design</span>
+                            </button>
+                            <button type="button" role="tab" aria-selected="false" class="thumb-tile" data-gallery-src="2.jpg" data-gallery-title="Terminal Coding" data-gallery-alt="Terminal Coding Session">
+                                <img src="2.jpg" alt="Terminal Coding Session" loading="lazy">
+                                <span class="thumb-num">02</span>
+                                <span class="thumb-label">Terminal Coding</span>
+                            </button>
+                            <button type="button" role="tab" aria-selected="false" class="thumb-tile" data-gallery-src="3.jpg" data-gallery-title="Development Work" data-gallery-alt="Development Work Session">
+                                <img src="3.jpg" alt="Development Work Session" loading="lazy">
+                                <span class="thumb-num">03</span>
+                                <span class="thumb-label">Development Work</span>
+                            </button>
+                            <button type="button" role="tab" aria-selected="false" class="thumb-tile" data-gallery-src="4.jpg" data-gallery-title="Mobile Testing" data-gallery-alt="Mobile Testing Session">
+                                <img src="4.jpg" alt="Mobile Testing Session" loading="lazy">
+                                <span class="thumb-num">04</span>
+                                <span class="thumb-label">Mobile Testing</span>
+                            </button>
+                        </div>
+
+                        <div class="gallery-sheet-controls">
+                            <button type="button" class="sheet-arrow-btn" id="galleryPrev" aria-label="Foto galeri sebelumnya">← Sebelumnya</button>
+                            <button type="button" class="sheet-arrow-btn" id="galleryNext" aria-label="Foto galeri selanjutnya">Berikutnya →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             06. STUDIO & MEDIA BROADCASTER
+        ══════════════════════════════════════════ -->
+        <section id="company" class="studio-hub-section">
+            <div class="container">
+                <div class="section-head-split">
+                    <div>
+                        <div class="section-eyebrow">
+                            <span class="eyebrow-num">06</span>
+                            <span>STUDIO &amp; MEDIA</span>
+                        </div>
+                        <h2>Perusahaan &amp; Platform</h2>
+                    </div>
+                    <p class="section-split-note">Dua inisiatif utama di balik karya teknologi, fotografi, dan literasi publik.</p>
+                </div>
+
+                <div class="studio-strip-card holo-foil-surface">
+                    <div class="studio-strip-logo">
+                        <img src="ahmd (1).jpg" alt="ahmd project and development">
+                    </div>
+                    <div class="studio-strip-body">
+                        <span class="company-badge-label">Creative Tech Studio</span>
+                        <h3>ahmd project and development</h3>
+                        <p>Mengubah ide menjadi solusi digital inovatif. Kami mengkhususkan diri dalam fotografi, pengembangan web, dan proyek teknologi kreatif. Misi kami adalah memberikan keunggulan dan mewujudkan visi Anda dengan solusi terdepan dan keahlian profesional.</p>
+                        <div class="studio-cap-row">
+                            <span>📷 Fotografi</span>
+                            <span>🌐 Pengembangan Web</span>
+                            <span>⚡ Teknologi Kreatif</span>
+                        </div>
+                    </div>
+                    <div class="studio-strip-emblem" aria-hidden="true">
+                        <img src="ahmd.svg" alt="" width="110" height="110">
+                    </div>
+                </div>
+
+                <div class="naskah-broadcaster-card holo-foil-surface">
+                    <div class="broadcaster-info-col">
+                        <div class="naskah-top-row">
+                            <img src="Ikon.jpeg" alt="Logo Naskahpublik" class="naskah-mini-logo" loading="lazy">
+                            <div>
+                                <span class="company-badge-label">Platform Digital &amp; Media Publik</span>
+                                <h3>Naskahpublik</h3>
+                            </div>
+                        </div>
+
+                        <span class="naskah-tagline">Ruang Edukasi Hukum Publik, Kebijakan Pemerintah &amp; Isu Sosial</span>
+
+                        <p>Naskahpublik hadir sebagai ruang edukasi digital dan platform berita publik yang berfokus pada pembahasan hukum publik, analisis kebijakan pemerintah, serta isu-isu sosial terkini.</p>
+                        <p>Di tengah derasnya arus informasi, Naskahpublik menyaring dan menyajikan materi kompleks—mulai dari regulasi hukum hingga dampak kebijakan publik—menjadi narasi yang edukatif, berbobot, dan relevan dengan kehidupan sehari-hari.</p>
+
+                        <div class="naskah-vision-box">
+                            <div class="vision-header">
+                                <span class="vision-icon">🎯</span>
+                                <span class="vision-title">Visi Kami</span>
+                            </div>
+                            <p class="vision-quote">"Mendorong literasi dan kesadaran berbangsa yang kritis, konstruktif, serta berbasis data dan realita sosial."</p>
+                        </div>
+
+                        <div class="naskah-button-row">
+                            <a href="https://www.instagram.com/naskahpublik?dlrf=MWd5MDJrajBhOHlyMw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="naskah-instagram-btn">
+                                <span class="ig-btn-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                    </svg>
+                                </span>
+                                <span class="ig-btn-text">Instagram @naskahpublik</span>
+                                <span class="ig-btn-arrow">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="broadcaster-video-col">
+                        <div class="monitor-header">
+                            <span class="video-label-badge">
+                                <span class="pulse-play-icon">▶</span>
+                                <span>Video Profil Resmi</span>
+                            </span>
+                            <span class="monitor-res">16:9 HOLO DECK</span>
+                        </div>
+
+                        <div class="video-player-wrapper" id="videoWrapper">
+                            <video id="naskahVideo" controls playsinline preload="metadata" class="naskah-video-player">
+                                <source src="profile.mov" type="video/mp4">
+                                <source src="profile.mov" type="video/quicktime">
+                                Browser Anda tidak mendukung pemutar video HTML5.
+                            </video>
+                            <button type="button" class="video-custom-overlay" id="videoPlayOverlay" onclick="togglePlayNaskahVideo()" aria-label="Putar Video Profil Naskahpublik">
+                                <div class="play-pulse-circle">
+                                    <svg class="play-triangle" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <span class="play-overlay-text">Putar Video Profil</span>
+                            </button>
+                        </div>
+                        <p class="monitor-caption">Klik tombol putar untuk menyaksikan video profil Naskahpublik.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             07. PRISMATIC HORIZON CTA
+        ══════════════════════════════════════════ -->
+        <section id="contact" class="horizon-cta-section">
+            <div class="horizon-wave" aria-hidden="true">
+                <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+                    <path d="M0,45 C320,90 640,0 960,45 C1200,78 1340,32 1440,20 L1440,90 L0,90 Z" fill="rgba(224, 242, 254, 0.78)"/>
+                </svg>
+            </div>
+
+            <div class="horizon-cta-inner">
+                <div class="container">
+                    <div class="section-eyebrow section-eyebrow-center">
+                        <span class="eyebrow-num">07</span>
+                        <span>TERHUBUNG LANGSUNG</span>
+                    </div>
+                    <h2 class="horizon-headline">Mari Terbang &amp; Berkarya Bersama.</h2>
+                    <p class="horizon-sub">Jangan ragu untuk menghubungi, berkolaborasi, atau bertukar ide teknologi, fotografi, maupun proyek kreatif lainnya.</p>
+
+                    <div class="horizon-actions">
+                        <a href="mailto:ahmadproject49@gmail.com" class="social-link primary-contact">
+                            <span class="social-icon">✉️</span>
+                            <span class="social-text">Kirim Email</span>
+                        </a>
+                        <button type="button" class="social-link copy-email-btn" id="copyEmailBtn" data-email="ahmadproject49@gmail.com">
+                            <span class="social-icon">📋</span>
+                            <span class="social-text" id="copyEmailLabel">Salin ahmadproject49@gmail.com</span>
+                        </button>
+                        <a href="https://instagram.com/ahmd.eeyjaa" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <span class="social-icon">📷</span>
+                            <span class="social-text">Instagram @ahmd.eeyjaa</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span>◆ HoloID Edition · Portofolio+ 4.0</span>
+                <a href="index.html" class="footer-switch-link">Lihat Konsep Skyward ↗</a>
+            </div>
+            <p>&copy; 2026 Khaerul Ahmad Ejasaputra &nbsp;·&nbsp; ahmd project and development. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
